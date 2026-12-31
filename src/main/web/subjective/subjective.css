@@ -194,20 +194,23 @@ footer button {
     height: 100%;
 }
 
+#content-enter-score {
+    display: flex;
+}
+
 #enter-score_rubric-container {
     display: flex;
 }
 
 #enter-score_container {
-    display: flex;
+    flex: 1;
 }
 
 #enter-score_score-table_header {
     flex: 1; /* Takes up remaining space */
 }
 
-#enter-score_main {
-    flex: 1; /* Takes up remaining space */
+#enter-score_container>#review-mode_container {
     overflow-y: scroll;
 }
 

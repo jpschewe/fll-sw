@@ -1,3 +1,5 @@
+* #1339 - fix scroll on subjective web application when review mode is active
+
 Release 21.1.0
 ==============
 
