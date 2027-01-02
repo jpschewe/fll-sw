@@ -227,9 +227,11 @@ public final class Playoff {
         final double scoreA = perf.evaluate(teamAScore);
         final double scoreB = perf.evaluate(teamBScore);
         if (FP.lessThan(scoreA, scoreB, TIEBREAKER_TOLERANCE)) {
-          return WinnerType.HIGH == winnerCriteria ? teamB : teamA;
+          return (WinnerType.HIGH == winnerCriteria)
+              || (WinnerType.AVG_HIGH == winnerCriteria) ? teamB : teamA;
         } else if (FP.lessThan(scoreB, scoreA, TIEBREAKER_TOLERANCE)) {
-          return WinnerType.HIGH == winnerCriteria ? teamA : teamB;
+          return (WinnerType.HIGH == winnerCriteria)
+              || (WinnerType.AVG_HIGH == winnerCriteria) ? teamA : teamB;
         } else {
           return evaluateTiebreaker(tiebreakerElement, teamA, teamAScore, teamB, teamBScore);
         }
@@ -258,9 +260,11 @@ public final class Playoff {
       final double sumB = testElement.evaluate(teamBScore);
       final WinnerType highlow = testElement.getWinner();
       if (sumA > sumB) {
-        return (WinnerType.HIGH == highlow ? teamA : teamB);
+        return ((WinnerType.HIGH == highlow)
+            || (WinnerType.AVG_HIGH == highlow) ? teamA : teamB);
       } else if (sumA < sumB) {
-        return (WinnerType.HIGH == highlow ? teamB : teamA);
+        return ((WinnerType.HIGH == highlow)
+            || (WinnerType.AVG_HIGH == highlow) ? teamB : teamA);
       }
     }
     return Team.TIE;

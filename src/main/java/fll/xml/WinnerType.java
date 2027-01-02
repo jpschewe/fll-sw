@@ -6,14 +6,28 @@
 package fll.xml;
 
 /**
- * If the winner should be a high score or a low score.
+ * The criteria for determining a winner.
  * 
  * @author jpschewe
  */
 public enum WinnerType {
 
+  /**
+   * High maximum score is best.
+   */
   HIGH("MAX", "DESC"), //
-  LOW("MIN", "ASC");
+  /**
+   * Low minimum score is best.
+   */
+  LOW("MIN", "ASC"), //
+  /**
+   * High average score is best.
+   */
+  AVG_HIGH("AVG", "DESC"), //
+  /**
+   * Low average score is best.
+   */
+  AVG_LOW("AVG", "ASC");
 
   private final String mMinMaxString;
 

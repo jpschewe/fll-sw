@@ -1067,6 +1067,8 @@
         <xsd:restriction base="xsd:string">
             <xsd:enumeration value="HIGH" />
             <xsd:enumeration value="LOW" />
+            <xsd:enumeration value="AVG_HIGH" />
+            <xsd:enumeration value="AVG_LOW" />
 
             <!-- deprecated -->
             <xsd:enumeration value="high" />
